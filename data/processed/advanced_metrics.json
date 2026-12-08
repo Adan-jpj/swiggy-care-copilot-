@@ -1,0 +1,138 @@
+{
+  "train_auc": {
+    "logistic": 0.7997423872253527,
+    "random_forest": 0.9999928384057881,
+    "xgboost": 0.8078636350615283
+  },
+  "rf_oob_score": 0.9009375,
+  "rf_top10": [
+    {
+      "feature": "num__delay_ratio",
+      "importance": 0.12357392056395995
+    },
+    {
+      "feature": "num__delay_min",
+      "importance": 0.10909485402338055
+    },
+    {
+      "feature": "num__actual_delivery_min",
+      "importance": 0.08848365194421778
+    },
+    {
+      "feature": "num__restaurant_rating",
+      "importance": 0.0577412965092655
+    },
+    {
+      "feature": "num__value_per_item",
+      "importance": 0.04993558079440435
+    },
+    {
+      "feature": "num__order_value_inr",
+      "importance": 0.04836991805654596
+    },
+    {
+      "feature": "num__delivery_distance_km",
+      "importance": 0.04800000935876425
+    },
+    {
+      "feature": "num__avg_order_value_inr",
+      "importance": 0.04601416466927257
+    },
+    {
+      "feature": "num__customer_tenure_days",
+      "importance": 0.04550162854224872
+    },
+    {
+      "feature": "num__promised_eta_min",
+      "importance": 0.043363045579649165
+    }
+  ],
+  "permutation_top10": [
+    {
+      "feature": "num__delay_ratio",
+      "importance_mean": -0.0019333607568901012,
+      "importance_std": 0.0009060387926803557
+    },
+    {
+      "feature": "num__delay_min",
+      "importance_mean": -0.0021933360756890563,
+      "importance_std": 0.0031274396535835927
+    },
+    {
+      "feature": "num__actual_delivery_min",
+      "importance_mean": 0.0008901686548745235,
+      "importance_std": 0.005087849744862055
+    },
+    {
+      "feature": "num__restaurant_rating",
+      "importance_mean": -0.0010316742081447616,
+      "importance_std": 0.004851513647087298
+    },
+    {
+      "feature": "num__value_per_item",
+      "importance_mean": 0.04065322912381737,
+      "importance_std": 0.007578377628436433
+    },
+    {
+      "feature": "num__order_value_inr",
+      "importance_mean": -0.00287289181406829,
+      "importance_std": 0.001261157589667255
+    },
+    {
+      "feature": "num__delivery_distance_km",
+      "importance_mean": -0.008245166598107766,
+      "importance_std": 0.003336350690984063
+    },
+    {
+      "feature": "num__avg_order_value_inr",
+      "importance_mean": 0.006966680378445033,
+      "importance_std": 0.0015047069482228284
+    },
+    {
+      "feature": "num__customer_tenure_days",
+      "importance_mean": 0.03136487042369403,
+      "importance_std": 0.009162650598902885
+    },
+    {
+      "feature": "num__promised_eta_min",
+      "importance_mean": -0.004095433977786933,
+      "importance_std": 0.004413621426938056
+    }
+  ],
+  "l1_zero_coefficients": 14,
+  "l2_zero_coefficients": 0,
+  "l1_removed_features": [
+    "num__promised_eta_min",
+    "num__actual_delivery_min",
+    "num__value_per_item",
+    "num__city_tier_Tier-2",
+    "num__cuisine_category_North Indian",
+    "num__payment_mode_Wallet",
+    "cat__city_Bengaluru",
+    "cat__city_Chennai",
+    "cat__city_Jaipur",
+    "cat__membership_level_Basic",
+    "cat__membership_level_Gold",
+    "cat__distance_band_Medium",
+    "cat__segment_1",
+    "cat__segment_2"
+  ],
+  "fairness": [
+    {
+      "group": "Metro",
+      "n": 634,
+      "positives": 67,
+      "predicted_risky_share": 0.1056782334384858,
+      "recall": 0.44776119402985076,
+      "precision": 0.44776119402985076
+    },
+    {
+      "group": "Tier-2",
+      "n": 166,
+      "positives": 18,
+      "predicted_risky_share": 0.16265060240963855,
+      "recall": 0.4444444444444444,
+      "precision": 0.2962962962962963
+    }
+  ]
+}

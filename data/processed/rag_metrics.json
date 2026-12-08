@@ -1,0 +1,285 @@
+{
+  "questions": [
+    {
+      "question": "My food reached after an hour, do I get anything for the wait?",
+      "correct": "P01",
+      "section_top1": "P03",
+      "section_top3": [
+        "P03",
+        "P09",
+        "P01"
+      ],
+      "fixed_top1": "F600",
+      "fixed_top3": [
+        "F600",
+        "F2200",
+        "F800"
+      ],
+      "keyword_top1": "P04",
+      "keyword_top3": [
+        "P04",
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "question": "How long until the money is back in my bank account after cancelling?",
+      "correct": "P02",
+      "section_top1": "P09",
+      "section_top3": [
+        "P09",
+        "P01",
+        "P05"
+      ],
+      "fixed_top1": "F2000",
+      "fixed_top3": [
+        "F2000",
+        "F2200",
+        "F200"
+      ],
+      "keyword_top1": "P05",
+      "keyword_top3": [
+        "P05",
+        "P09",
+        "P01"
+      ]
+    },
+    {
+      "question": "They forgot to include my raita",
+      "correct": "P03",
+      "section_top1": "P10",
+      "section_top3": [
+        "P10",
+        "P12",
+        "P09"
+      ],
+      "fixed_top1": "F2200",
+      "fixed_top3": [
+        "F2200",
+        "F2800",
+        "F2400"
+      ],
+      "keyword_top1": "P01",
+      "keyword_top3": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "question": "The biryani was stone cold and soggy when it arrived",
+      "correct": "P04",
+      "section_top1": "P01",
+      "section_top3": [
+        "P01",
+        "P02",
+        "P10"
+      ],
+      "fixed_top1": "F000",
+      "fixed_top3": [
+        "F000",
+        "F400",
+        "F2400"
+      ],
+      "keyword_top1": "P04",
+      "keyword_top3": [
+        "P04",
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "question": "Amount debited from my UPI but the order did not go through",
+      "correct": "P05",
+      "section_top1": "P05",
+      "section_top3": [
+        "P05",
+        "P07",
+        "P02"
+      ],
+      "fixed_top1": "F1000",
+      "fixed_top3": [
+        "F1000",
+        "F1600",
+        "F400"
+      ],
+      "keyword_top1": "P02",
+      "keyword_top3": [
+        "P02",
+        "P01",
+        "P05"
+      ]
+    },
+    {
+      "question": "Can I pay by cash for a 3000 rupee order?",
+      "correct": "P06",
+      "section_top1": "P06",
+      "section_top3": [
+        "P06",
+        "P10",
+        "P08"
+      ],
+      "fixed_top1": "F2400",
+      "fixed_top3": [
+        "F2400",
+        "F1200",
+        "F1800"
+      ],
+      "keyword_top1": "P01",
+      "keyword_top3": [
+        "P01",
+        "P02",
+        "P05"
+      ]
+    },
+    {
+      "question": "I changed my mind right after placing the order, any charge?",
+      "correct": "P07",
+      "section_top1": "P11",
+      "section_top3": [
+        "P11",
+        "P09",
+        "P01"
+      ],
+      "fixed_top1": "F2600",
+      "fixed_top3": [
+        "F2600",
+        "F1600",
+        "F2200"
+      ],
+      "keyword_top1": "P07",
+      "keyword_top3": [
+        "P07",
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "question": "Can I use two coupons together?",
+      "correct": "P08",
+      "section_top1": "P08",
+      "section_top3": [
+        "P08",
+        "P01",
+        "P02"
+      ],
+      "fixed_top1": "F1800",
+      "fixed_top3": [
+        "F1800",
+        "F000",
+        "F200"
+      ],
+      "keyword_top1": "P01",
+      "keyword_top3": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "question": "I got a new SIM and need to update my registered number",
+      "correct": "P09",
+      "section_top1": "P09",
+      "section_top3": [
+        "P09",
+        "P01",
+        "P10"
+      ],
+      "fixed_top1": "F2000",
+      "fixed_top3": [
+        "F2000",
+        "F1000",
+        "F2200"
+      ],
+      "keyword_top1": "P09",
+      "keyword_top3": [
+        "P09",
+        "P10",
+        "P01"
+      ]
+    },
+    {
+      "question": "The app freezes whenever I open the cart",
+      "correct": "P10",
+      "section_top1": "P10",
+      "section_top3": [
+        "P10",
+        "P05",
+        "P07"
+      ],
+      "fixed_top1": "F2800",
+      "fixed_top3": [
+        "F2800",
+        "F1000",
+        "F2200"
+      ],
+      "keyword_top1": "P10",
+      "keyword_top3": [
+        "P10",
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "question": "Do Gold members pay delivery fee on small orders?",
+      "correct": "P11",
+      "section_top1": "P11",
+      "section_top3": [
+        "P11",
+        "P06",
+        "P10"
+      ],
+      "fixed_top1": "F2400",
+      "fixed_top3": [
+        "F2400",
+        "F1600",
+        "F1200"
+      ],
+      "keyword_top1": "P11",
+      "keyword_top3": [
+        "P11",
+        "P06",
+        "P01"
+      ]
+    },
+    {
+      "question": "Nobody solved my issue for three days, who do I talk to?",
+      "correct": "P12",
+      "section_top1": "P02",
+      "section_top3": [
+        "P02",
+        "P12",
+        "P01"
+      ],
+      "fixed_top1": "F200",
+      "fixed_top3": [
+        "F200",
+        "F400",
+        "F2800"
+      ],
+      "keyword_top1": "P02",
+      "keyword_top3": [
+        "P02",
+        "P11",
+        "P01"
+      ]
+    }
+  ],
+  "metrics": {
+    "section": {
+      "hit1": 6,
+      "hit3": 8
+    },
+    "fixed": {
+      "hit1": 4,
+      "hit3": 9
+    },
+    "keyword": {
+      "hit1": 5,
+      "hit3": 8
+    }
+  },
+  "cosine_max_abs_diff": 1.1920928955078125e-07,
+  "section_chunks": 12,
+  "fixed_chunks": 15
+}
