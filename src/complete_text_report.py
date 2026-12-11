@@ -44,6 +44,6 @@ def main():
  text += 'The MLP has the higher macro-F1 in this run, but the TF-IDF logistic model is selected for routing because it is lighter and passes the required novel late-delivery acceptance phrase; the MLP hash-embedding fallback misroutes that phrase.\n\n'
  text += '| Classifier | Ticket text | True category | Predicted category | Likely cause |\n|---|---|---|---|---|\n'
  for e in errors[:8]: text += f"| {e['classifier']} | {e['ticket_text'].replace('|','/')} | {e['true_category']} | {e['predicted_category']} | {e['likely_cause']} |\n"
- p.write_text(text)
+ p.write_text(text, encoding="utf-8")
  print('MLP macro',mlp['metrics']['macro avg']['f1-score'],'LR macro',lrrep['macro avg']['f1-score'],'errors',len(errors))
 if __name__=='__main__':main()

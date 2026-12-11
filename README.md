@@ -51,7 +51,7 @@ requirements.txt
 app.py
 data/raw/{orders.csv,tickets.csv,policies.md}
 data/processed/              # derived CSVs, JSON metrics, policy vector store
-src/                          # reusable Part Aâ€“F code and report runners
+src/                          # reusable Part A–F code and report runners
 models/                       # serialized models, segmenter, model registry
 prompts/system_prompt.md
 docs/                         # required Markdown reports
@@ -67,9 +67,9 @@ Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; scikit-learn 1.8.0; XGBoost 3.1.3; PyT
 |---|---|
 | Refund-risk champion | Tuned XGBoost; CV ROC AUC 0.7744; test ROC AUC 0.7943; test F1 at threshold 0.20 = 0.4246 |
 | Ticket TF-IDF logistic regression | Test macro-F1 0.9498 |
-| Ticket PyTorch MLP | Test macro-F1 0.9668 (offline hash fallback; rerun with MiniLM) |
-| RAG section chunker | hit@1 6/12; hit@3 8/12 |
-| RAG fixed-size chunker | hit@1 4/12; hit@3 9/12 |
+| Ticket PyTorch MLP | Test macro-F1 0.9833 (offline hash fallback; rerun with MiniLM) |
+| RAG section chunker | hit@1 10/12; hit@3 11/12 |
+| RAG fixed-size chunker | hit@1 10/12; hit@3 11/12 |
 | RAG keyword baseline | hit@1 5/12; hit@3 8/12 |
 
 ## Model card

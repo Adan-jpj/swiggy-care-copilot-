@@ -28,7 +28,7 @@
 - Tools called: get_order_details, check_delay_compensation, predict_refund_risk
 - Buffer tokens: 42
 - Older turns dropped from buffer view: False
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.
+- Recalled turns before current user turn: turn 1 (cosine=0.1524): Hi, I am Aarav from Pune.
 
 ### Turn 3
 - User: Will I get any compensation for it?
@@ -36,7 +36,7 @@
 - Tools called: get_order_details, check_delay_compensation, search_policy
 - Buffer tokens: 69
 - Older turns dropped from buffer view: False
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.; turn 2 (cosine=0.0000): My order ORD000266 was very late.
+- Recalled turns before current user turn: turn 2 (cosine=0.1132): My order ORD000266 was very late.; turn 1 (cosine=0.0451): Hi, I am Aarav from Pune.
 
 ### Turn 4
 - User: Also what is the refund timeline for UPI?
@@ -44,7 +44,7 @@
 - Tools called: search_policy
 - Buffer tokens: 85
 - Older turns dropped from buffer view: False
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.; turn 2 (cosine=0.0000): My order ORD000266 was very late.
+- Recalled turns before current user turn: turn 2 (cosine=0.2707): My order ORD000266 was very late.; turn 3 (cosine=0.2178): Will I get any compensation for it?
 
 ### Turn 5
 - User: Can I use two promo codes next time?
@@ -52,7 +52,7 @@
 - Tools called: search_policy
 - Buffer tokens: 103
 - Older turns dropped from buffer view: False
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.; turn 2 (cosine=0.0000): My order ORD000266 was very late.
+- Recalled turns before current user turn: turn 2 (cosine=0.2399): My order ORD000266 was very late.; turn 3 (cosine=0.1533): Will I get any compensation for it?
 
 ### Turn 6
 - User: How do I change my registered mobile number?
@@ -60,7 +60,7 @@
 - Tools called: search_policy
 - Buffer tokens: 122
 - Older turns dropped from buffer view: False
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.; turn 2 (cosine=0.0000): My order ORD000266 was very late.
+- Recalled turns before current user turn: turn 5 (cosine=0.2203): Can I use two promo codes next time?; turn 2 (cosine=0.1347): My order ORD000266 was very late.
 
 ### Turn 7
 - User: Do Gold members get free delivery?
@@ -68,7 +68,7 @@
 - Tools called: search_policy
 - Buffer tokens: 137
 - Older turns dropped from buffer view: False
-- Recalled turns before current user turn: turn 3 (cosine=0.2582): Will I get any compensation for it?; turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.
+- Recalled turns before current user turn: turn 2 (cosine=0.1921): My order ORD000266 was very late.; turn 3 (cosine=0.1879): Will I get any compensation for it?
 
 ### Turn 8
 - User: The app freezes on the cart page.
@@ -76,7 +76,7 @@
 - Tools called: search_policy
 - Buffer tokens: 145
 - Older turns dropped from buffer view: True
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.; turn 2 (cosine=0.0000): My order ORD000266 was very late.
+- Recalled turns before current user turn: turn 2 (cosine=0.1882): My order ORD000266 was very late.; turn 7 (cosine=0.1296): Do Gold members get free delivery?
 
 ### Turn 9
 - User: What is the cancellation fee after the restaurant accepts?
@@ -84,7 +84,7 @@
 - Tools called: search_policy
 - Buffer tokens: 146
 - Older turns dropped from buffer view: True
-- Recalled turns before current user turn: turn 4 (cosine=0.2582): Also what is the refund timeline for UPI?; turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.
+- Recalled turns before current user turn: turn 4 (cosine=0.3241): Also what is the refund timeline for UPI?; turn 7 (cosine=0.3065): Do Gold members get free delivery?
 
 ### Turn 10
 - User: Is Cash on Delivery allowed for a 2500 rupee order?
@@ -92,7 +92,7 @@
 - Tools called: search_policy
 - Buffer tokens: 147
 - Older turns dropped from buffer view: True
-- Recalled turns before current user turn: turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.; turn 2 (cosine=0.0000): My order ORD000266 was very late.
+- Recalled turns before current user turn: turn 7 (cosine=0.4200): Do Gold members get free delivery?; turn 9 (cosine=0.2303): What is the cancellation fee after the restaurant accepts?
 
 ### Turn 11
 - User: Remind me which order I complained about and what is my name?
@@ -100,15 +100,15 @@
 - Tools called: none
 - Buffer tokens: 139
 - Older turns dropped from buffer view: True
-- Recalled turns before current user turn: turn 2 (cosine=0.2500): My order ORD000266 was very late.; turn 1 (cosine=0.0000): Hi, I am Aarav from Pune.
+- Recalled turns before current user turn: turn 2 (cosine=0.4922): My order ORD000266 was very late.; turn 3 (cosine=0.1880): Will I get any compensation for it?
 
 ### Turn 12
 - User: What did I ask earlier about changing my number?
-- Assistant: In turn 6, the recalled earlier user turn was: How do I change my registered mobile number? (similarity 0.2500) [MEMORY]
+- Assistant: In turn 6, the recalled earlier user turn was: How do I change my registered mobile number? (similarity 0.5552) [MEMORY]
 - Tools called: none
 - Buffer tokens: 145
 - Older turns dropped from buffer view: True
-- Recalled turns before current user turn: turn 4 (cosine=0.2887): Also what is the refund timeline for UPI?; turn 6 (cosine=0.2500): How do I change my registered mobile number?
+- Recalled turns before current user turn: turn 6 (cosine=0.5552): How do I change my registered mobile number?; turn 11 (cosine=0.3059): Remind me which order I complained about and what is my name?
 
 ## Validation behaviour
 

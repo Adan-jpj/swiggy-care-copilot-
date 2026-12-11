@@ -99,13 +99,12 @@
       "importance_std": 0.004413621426938056
     }
   ],
-  "l1_zero_coefficients": 14,
+  "l1_zero_coefficients": 13,
   "l2_zero_coefficients": 0,
   "l1_removed_features": [
     "num__promised_eta_min",
     "num__actual_delivery_min",
     "num__value_per_item",
-    "num__city_tier_Tier-2",
     "num__cuisine_category_North Indian",
     "num__payment_mode_Wallet",
     "cat__city_Bengaluru",

@@ -2,50 +2,50 @@
   "loss": [
     {
       "epoch": 10,
-      "training_loss": 1.7644813060760498
+      "training_loss": 1.7296788692474365
     },
     {
       "epoch": 20,
-      "training_loss": 1.6943472623825073
+      "training_loss": 1.576034665107727
     },
     {
       "epoch": 30,
-      "training_loss": 1.5501444339752197
+      "training_loss": 1.2789149284362793
     },
     {
       "epoch": 40,
-      "training_loss": 1.299601435661316
+      "training_loss": 0.8739816546440125
     },
     {
       "epoch": 50,
-      "training_loss": 0.9308623671531677
+      "training_loss": 0.5067243576049805
     },
     {
       "epoch": 60,
-      "training_loss": 0.5657026767730713
+      "training_loss": 0.2933970093727112
     },
     {
       "epoch": 70,
-      "training_loss": 0.3142288029193878
+      "training_loss": 0.18222495913505554
     },
     {
       "epoch": 80,
-      "training_loss": 0.18894274532794952
+      "training_loss": 0.13237851858139038
     },
     {
       "epoch": 90,
-      "training_loss": 0.12488941848278046
+      "training_loss": 0.09361563622951508
     },
     {
       "epoch": 100,
-      "training_loss": 0.08345787972211838
+      "training_loss": 0.08108335733413696
     }
   ],
   "metrics": {
     "app_or_account": {
-      "precision": 0.9354838709677419,
+      "precision": 0.9666666666666667,
       "recall": 0.9666666666666667,
-      "f1-score": 0.9508196721311475,
+      "f1-score": 0.9666666666666667,
       "support": 30.0
     },
     "food_quality": {
@@ -56,39 +56,39 @@
     },
     "late_delivery": {
       "precision": 1.0,
-      "recall": 0.9666666666666667,
-      "f1-score": 0.9830508474576272,
+      "recall": 1.0,
+      "f1-score": 1.0,
       "support": 30.0
     },
     "payment_failure": {
-      "precision": 0.9375,
+      "precision": 0.967741935483871,
       "recall": 1.0,
-      "f1-score": 0.967741935483871,
+      "f1-score": 0.9836065573770492,
       "support": 30.0
     },
     "refund_status": {
-      "precision": 0.9333333333333333,
-      "recall": 0.9333333333333333,
-      "f1-score": 0.9333333333333333,
+      "precision": 0.9666666666666667,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9666666666666667,
       "support": 30.0
     },
     "wrong_or_missing_item": {
       "precision": 1.0,
-      "recall": 0.9666666666666667,
-      "f1-score": 0.9830508474576272,
+      "recall": 1.0,
+      "f1-score": 1.0,
       "support": 30.0
     },
-    "accuracy": 0.9666666666666667,
+    "accuracy": 0.9833333333333333,
     "macro avg": {
-      "precision": 0.9677195340501793,
-      "recall": 0.9666666666666667,
-      "f1-score": 0.9668412472202056,
+      "precision": 0.9835125448028674,
+      "recall": 0.9833333333333334,
+      "f1-score": 0.9833317896946684,
       "support": 180.0
     },
     "weighted avg": {
-      "precision": 0.9677195340501792,
-      "recall": 0.9666666666666667,
-      "f1-score": 0.9668412472202056,
+      "precision": 0.9835125448028674,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9833317896946683,
       "support": 180.0
     }
   },
@@ -110,9 +110,9 @@
       0
     ],
     [
-      1,
       0,
-      29,
+      0,
+      30,
       0,
       0,
       0
@@ -129,8 +129,8 @@
       1,
       0,
       0,
-      1,
-      28,
+      0,
+      29,
       0
     ],
     [
@@ -138,8 +138,8 @@
       0,
       0,
       0,
-      1,
-      29
+      0,
+      30
     ]
   ],
   "embedding_backend": "all-MiniLM-L6-v2 if available; deterministic hash fallback otherwise"
