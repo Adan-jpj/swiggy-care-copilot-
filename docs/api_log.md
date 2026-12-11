@@ -2,10 +2,10 @@
 
 Start command: `uvicorn app:app --host 127.0.0.1 --port 8000`
 
-Requests below were executed against the FastAPI application with the same ASGI routes using TestClient; times are local request durations in milliseconds.
+The following are actual HTTP requests to the locally running server at `127.0.0.1:8000`. Response times include local HTTP serialization and routing overhead.
 ## POST /predict-risk
 
-### Request 1
+### Request 1 — HTTP 200
 Request JSON:
 ```json
 {
@@ -41,9 +41,9 @@ Response JSON:
   "risk_threshold": 0.2
 }
 ```
-Response time: 232.046 ms
+Response time: 2071.506 ms
 
-### Request 2
+### Request 2 — HTTP 422
 Request JSON:
 ```json
 {}
@@ -235,65 +235,65 @@ Response JSON:
   ]
 }
 ```
-Response time: 5.252 ms
+Response time: 24.886 ms
 
-### Request 3
+### Request 3 — HTTP 200
 Request JSON:
 ```json
 {
-  "order_id": "ORD001627",
-  "customer_id": "C0878",
-  "order_date": "2026-03-16",
-  "order_hour": 22,
-  "city": "Mumbai",
-  "city_tier": "Metro",
-  "cuisine_category": "Biryani",
-  "membership_level": "Silver",
+  "order_id": "ORD001259",
+  "customer_id": "C0788",
+  "order_date": "2026-06-17",
+  "order_hour": 14,
+  "city": "Jaipur",
+  "city_tier": "Tier-2",
+  "cuisine_category": "North Indian",
+  "membership_level": "Gold",
   "payment_mode": "UPI",
   "weather": "Clear",
   "items_count": 4,
-  "order_value_inr": 864,
-  "delivery_distance_km": 3.0,
-  "promised_eta_min": 33,
-  "actual_delivery_min": 57,
-  "restaurant_rating": 3.4,
-  "customer_age": 29.0,
-  "customer_tenure_days": 654,
-  "orders_last_90d": 4,
-  "avg_order_value_inr": 766,
-  "is_high_value_order": true
+  "order_value_inr": 276,
+  "delivery_distance_km": 6.5,
+  "promised_eta_min": 44,
+  "actual_delivery_min": 55,
+  "restaurant_rating": 4.1,
+  "customer_age": 21.0,
+  "customer_tenure_days": 633,
+  "orders_last_90d": 21,
+  "avg_order_value_inr": 337,
+  "is_high_value_order": false
 }
 ```
 Response JSON:
 ```json
 {
-  "risk_probability": 0.22900593280792236,
+  "risk_probability": 0.05967061594128609,
   "threshold": 0.2,
-  "flag": true,
+  "flag": false,
   "risk_threshold": 0.2
 }
 ```
-Response time: 23.591 ms
+Response time: 54.672 ms
 
 ## POST /triage
 
-### Request 1
+### Request 1 — HTTP 200
 Request JSON:
 ```json
 {
-  "text": "my order is late"
+  "text": "my order is late and has not arrived"
 }
 ```
 Response JSON:
 ```json
 {
   "category": "late_delivery",
-  "confidence": 0.5496556600008831
+  "confidence": 0.7568468530394444
 }
 ```
-Response time: 6.627 ms
+Response time: 39.639 ms
 
-### Request 2
+### Request 2 — HTTP 422
 Request JSON:
 ```json
 {}
@@ -314,32 +314,32 @@ Response JSON:
   ]
 }
 ```
-Response time: 2.521 ms
+Response time: 3.813 ms
 
-### Request 3
+### Request 3 — HTTP 200
 Request JSON:
 ```json
 {
-  "text": "money got debited but order not confirmed"
+  "text": "money got debited from my UPI but order not confirmed"
 }
 ```
 Response JSON:
 ```json
 {
   "category": "payment_failure",
-  "confidence": 0.927373088804916
+  "confidence": 0.939901585693654
 }
 ```
-Response time: 4.661 ms
+Response time: 10.570 ms
 
 ## POST /ask
 
-### Request 1
+### Request 1 — HTTP 200
 Request JSON:
 ```json
 {
   "message": "How long does a card refund take?",
-  "session_id": "api-demo"
+  "session_id": "http-log-1"
 }
 ```
 Response JSON:
@@ -1539,9 +1539,9 @@ Response JSON:
   }
 }
 ```
-Response time: 45.808 ms
+Response time: 17723.221 ms
 
-### Request 2
+### Request 2 — HTTP 422
 Request JSON:
 ```json
 {}
@@ -1571,14 +1571,14 @@ Response JSON:
   ]
 }
 ```
-Response time: 3.716 ms
+Response time: 2.850 ms
 
-### Request 3
+### Request 3 — HTTP 200
 Request JSON:
 ```json
 {
   "message": "ORD999999 never reached me",
-  "session_id": "api-demo2"
+  "session_id": "http-log-2"
 }
 ```
 Response JSON:
@@ -1597,7 +1597,7 @@ Response JSON:
   ]
 }
 ```
-Response time: 25.098 ms
+Response time: 49.671 ms
 
 ## Batch versus real-time prediction
 

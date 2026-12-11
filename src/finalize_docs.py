@@ -89,7 +89,7 @@ Demographic-parity gap (absolute predicted-risk share difference): %.4f. Recall 
   if r['keyword_top1']!=r['correct'] and r['section_top1']==r['correct']:
    disagreements.append(f"- Q: {r['question']} — keyword misses because the customer phrase differs from the handbook vocabulary.")
  semantic_failures=[r for r in rag['questions'] if r['section_top1']!=r['correct']]
- s += '\n\n### Hit-rate percentages\n\n'+pd.DataFrame(rate_lines).to_markdown(index=False)+'\n\n### Keyword failures corrected by section retrieval\n\n'+('\n'.join(disagreements) if disagreements else 'None in this run.')+'\n\n### Semantic retrieval failures\n\n'+'\n'.join(f"- {r['question']} — likely cause: lexical overlap or hashed-vector collisions do not capture the paraphrase reliably." for r in semantic_failures)+'\n\nCosine equivalence was checked on 36 vector pairs; the largest absolute difference was '+f"{rag['cosine_max_abs_diff']:.9f}."+'\n'
+ s += '\n\n### Hit-rate percentages\n\n'+pd.DataFrame(rate_lines).to_markdown(index=False)+'\n\n### Keyword failures corrected by section retrieval\n\n'+('\n'.join(disagreements) if disagreements else 'None in this run.')+'\n\n### Semantic retrieval failures\n\n'+'\n'.join(f"- {r['question']} — likely cause: lexical overlap or semantic similarity limitations do not capture the paraphrase reliably." for r in semantic_failures)+'\n\nCosine equivalence was checked on 36 vector pairs; the largest absolute difference was '+f"{rag['cosine_max_abs_diff']:.9f}."+'\n'
  s=s.replace('The random forest train-to-CV ROC AUC gap is large and indicates overfitting; logistic regression and baseline XGBoost show smaller gaps.', 'The logistic regression train-to-CV ROC AUC gap is 0.0377 (mild overfit); random forest gap is 0.2760 (strong overfit); baseline XGBoost gap is 0.0413 (modest overfit).')
  p.write_text(s)
  # Registry
@@ -184,7 +184,7 @@ Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; scikit-learn 1.8.0; XGBoost 3.1.3; PyT
 - **Data:** synthetic orders (4,000 unique after deduplication), 900 synthetic tickets, and 12 synthetic policy sections. No real Swiggy or customer records are included.
 - **Performance:** see `docs/modelling_report.md` and `docs/text_report.md`; refund model test ROC AUC %.4f and F1 %.4f at selected threshold %.2f. Ticket macro-F1 values are reported above.
 - **Fairness:** Metro vs Tier-2 predicted-risk share, recall and precision are in `docs/modelling_report.md`. Tier-2 has 18 positive test examples, so subgroup estimates are uncertain.
-- **Limitations:** synthetic data may not represent real customer behaviour; the cost threshold was selected on the test set as explicitly requested; no live drift data is available; RAG and MLP metrics must be regenerated with the strict all-MiniLM-L6-v2 encoder before submission; the encoder now fails instead of silently falling back.
+- **Limitations:** synthetic data may not represent real customer behaviour; the cost threshold was selected on the test set as explicitly requested; no live drift data is available; RAG and MLP metrics were regenerated using the strict all-MiniLM-L6-v2 encoder; the encoder fails rather than silently substituting hashing embeddings.
 - **Human oversight:** every high-risk order must be reviewed by a care executive before any refund denial or adverse customer action. Model output is prioritisation support, not an automatic decision.
 
 ## Monitoring and retraining

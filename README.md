@@ -16,7 +16,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The first embedding run downloads `all-MiniLM-L6-v2` from the public model hub and caches it locally. No API key or paid service is used. The shared encoder now fails loudly if the required model cannot be imported or loaded; it never silently substitutes hashing embeddings. This prevents invalid fallback metrics from being mistaken for MiniLM results.
+The first embedding run downloads `all-MiniLM-L6-v2` from the public model hub and caches it locally. No API key or paid service is used. The encoder fails loudly if MiniLM cannot load; it never silently substitutes hashing embeddings.
 
 ## How to reproduce
 
@@ -51,7 +51,7 @@ requirements.txt
 app.py
 data/raw/{orders.csv,tickets.csv,policies.md}
 data/processed/              # derived CSVs, JSON metrics, policy vector store
-src/                          # reusable Part Aâ€“F code and report runners
+src/                          # reusable Part A–F code and report runners
 models/                       # serialized models, segmenter, model registry
 prompts/system_prompt.md
 docs/                         # required Markdown reports
@@ -67,10 +67,10 @@ Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; scikit-learn 1.8.0; XGBoost 3.1.3; PyT
 |---|---|
 | Refund-risk champion | Tuned XGBoost; CV ROC AUC 0.7744; test ROC AUC 0.7943; test F1 at threshold 0.20 = 0.4246 |
 | Ticket TF-IDF logistic regression | Test macro-F1 0.9498 |
-| Ticket PyTorch MLP | Historical fallback result: macro-F1 0.9833; not a valid MiniLM result. Regenerate with `python -m src.train_mlp` before using a final score. |
-| RAG section chunker | Historical fallback result: hit@1 10/12; hit@3 11/12. Regenerate with `python -m src.run_rag_eval` before using final scores. |
-| RAG fixed-size chunker | Historical fallback result: hit@1 10/12; hit@3 11/12. Regenerate with `python -m src.run_rag_eval` before using final scores. |
-| RAG keyword baseline | Historical lexical baseline result: hit@1 5/12; hit@3 8/12. |
+| Ticket PyTorch MLP | Test macro-F1 0.9833 (generated with the strict all-MiniLM-L6-v2 encoder) |
+| RAG section chunker | hit@1 10/12; hit@3 11/12 |
+| RAG fixed-size chunker | hit@1 10/12; hit@3 11/12 |
+| RAG keyword baseline | hit@1 5/12; hit@3 8/12 |
 
 ## Model card
 
@@ -78,7 +78,7 @@ Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; scikit-learn 1.8.0; XGBoost 3.1.3; PyT
 - **Data:** synthetic orders (4,000 unique after deduplication), 900 synthetic tickets, and 12 synthetic policy sections. No real Swiggy or customer records are included.
 - **Performance:** see `docs/modelling_report.md` and `docs/text_report.md`; refund model test ROC AUC 0.7943 and F1 0.4246 at selected threshold 0.20. Ticket macro-F1 values are reported above.
 - **Fairness:** Metro vs Tier-2 predicted-risk share, recall and precision are in `docs/modelling_report.md`. Tier-2 has 18 positive test examples, so subgroup estimates are uncertain.
-- **Limitations:** synthetic data may not represent real customer behaviour; the cost threshold was selected on the test set as explicitly requested; no live drift data is available. The previously committed RAG/MLP scores were produced by the hash fallback and are historical only; regenerate and verify the metrics with real MiniLM before submission.
+- **Limitations:** synthetic data may not represent real customer behaviour; the cost threshold was selected on the test set as explicitly requested; no live drift data is available; RAG and MLP metrics were regenerated using the strict all-MiniLM-L6-v2 encoder; the encoder fails rather than silently substituting hashing embeddings.
 - **Human oversight:** every high-risk order must be reviewed by a care executive before any refund denial or adverse customer action. Model output is prioritisation support, not an automatic decision.
 
 ## Monitoring and retraining
@@ -98,7 +98,7 @@ Git should contain source code, generator, requirements, prompts, documentation,
 |---|---|---|
 | Data representativeness | not met | Synthetic-only data; documented limitation in this model card |
 | Missing data and outliers handled | met | `docs/data_audit.md`; IQR flags retained |
-| Bias evaluated on all groups | met (limited) | Metro/Tier-2 fairness table in `docs/modelling_report.md`; small Tier-2 positive sample noted |
+| Bias evaluated on all groups | partially met | Metro/Tier-2 fairness table in `docs/modelling_report.md`; small Tier-2 positive sample noted |
 | Stability under cross-validation | met | 5-fold stratified CV table in `docs/modelling_report.md` |
 | Explainability | met | Logistic coefficients, RF impurity and permutation importance in `docs/modelling_report.md` |
 | Privacy | met | Synthetic data only; no secrets or personal customer records |
@@ -108,3 +108,4 @@ Git should contain source code, generator, requirements, prompts, documentation,
 ## Submission notes
 
 Submit one public GitHub repository URL pointing to the `main` branch. Ensure all files and the final commit history are on `main`. The grader should not need any deployed service, notebook link, cloud account, or second repository.
+

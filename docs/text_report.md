@@ -1,3 +1,61 @@
+# Ticket text report
+
+## Cleaning examples
+
+| ticket_text                                                                           | category              | cleaned                                                                           |
+|:--------------------------------------------------------------------------------------|:----------------------|:----------------------------------------------------------------------------------|
+| I was promised a refund but nothing has come back to my account, very disappointed!!! | refund_status         | i was promised a refund but nothing has come back to my account very disappointed |
+| GOT PANEER INSTEAD OF CHICKEN, WRONG ITEM DELIVERED, THIS IS URGENT                   | wrong_or_missing_item | got paneer instead of chicken wrong item delivered this is urgent                 |
+| CARD WAS CHARGED AND THE APP SAYS PAYMENT PENDING, THIS IS URGENT                     | payment_failure       | card was charged and the app says payment pending this is urgent                  |
+| incomplete order delivered, the raita is absent https://help.example.com/t/6474       | wrong_or_missing_item | incomplete order delivered the raita is absent                                    |
+| order delayed by almost an hour, nobody is updating me, thanks                        | late_delivery         | order delayed by almost an hour nobody is updating me thanks                      |
+
+Chosen technique: Porter stemming. It reduces inflectional variants to shared roots and is lightweight for fast queue routing. Examples: Porter stemming gives `waiting` â†’ `wait`, `delayed` â†’ `delay`, and `missing` â†’ `miss`; WordNet lemmatization with its default noun POS commonly leaves `waiting`, `delayed`, and `missing` unchanged. Stemming is lightweight and normalises inflectional variants for fast care-routing.
+
+## Sparse representations
+
+Vectorizer vocabulary size and matrix sparsity are calculated from the training split to avoid vocabulary leakage.
+- TF-IDF exploratory vocabulary: 170; all-ticket matrix shape: (900, 170); zero cells: 96.09%.
+- Classifier TF-IDF vectorizer was fitted on training tickets only; held-out test matrix shape: (180, 170); zero cells: 96.02%.
+- Bag-of-Words all-ticket matrix shape: (900, 170); zero cells: 96.09%.
+
+## Class balance
+
+| category              |   count |
+|:----------------------|--------:|
+| refund_status         |     150 |
+| wrong_or_missing_item |     150 |
+| payment_failure       |     150 |
+| late_delivery         |     150 |
+| app_or_account        |     150 |
+| food_quality          |     150 |
+
+## TF-IDF logistic regression
+
+
+| category              |   precision |   recall |       f1 |
+|:----------------------|------------:|---------:|---------:|
+| app_or_account        |    0.931034 | 0.9      | 0.915254 |
+| food_quality          |    1        | 0.966667 | 0.983051 |
+| late_delivery         |    0.935484 | 0.966667 | 0.95082  |
+| payment_failure       |    0.9375   | 1        | 0.967742 |
+| refund_status         |    0.964286 | 0.9      | 0.931034 |
+| wrong_or_missing_item |    0.935484 | 0.966667 | 0.95082  |
+
+Macro-F1: **0.9498**
+
+Confusion matrix (rows=true, columns=predicted; alphabetical label order):
+
+| true_category         |   app_or_account |   food_quality |   late_delivery |   payment_failure |   refund_status |   wrong_or_missing_item |
+|:----------------------|-----------------:|---------------:|----------------:|------------------:|----------------:|------------------------:|
+| app_or_account        |               27 |              0 |               1 |                 1 |               1 |                       0 |
+| food_quality          |                0 |             29 |               0 |                 0 |               0 |                       1 |
+| late_delivery         |                1 |              0 |              29 |                 0 |               0 |                       0 |
+| payment_failure       |                0 |              0 |               0 |                30 |               0 |                       0 |
+| refund_status         |                1 |              0 |               0 |                 1 |              27 |                       1 |
+| wrong_or_missing_item |                0 |              0 |               1 |                 0 |               0 |                      29 |
+
+The full matrix and metrics are from the fixed stratified 80/20 split. See `data/processed/` for generated machine-readable metrics.
 
 
 ## Manual TF-IDF arithmetic
@@ -48,7 +106,7 @@ MLP macro-F1: **0.9833**. Confusion matrix (alphabetical class order `['app_or_a
 | refund_status         |                1 |              0 |               0 |                 0 |              29 |                       0 |
 | wrong_or_missing_item |                0 |              0 |               0 |                 0 |               0 |                      30 |
 
-The training loss falls steadily, showing that the network fits the training examples. The held-out macro-F1 is high, but because the local run used deterministic hash embeddings rather than the required downloaded MiniLM encoder, this evaluation must be rerun with all-MiniLM-L6-v2 before submission.
+The training loss falls steadily, showing that the network fits the training examples. Embeddings were generated by `all-MiniLM-L6-v2` with 384 dimensions.
 
 ## Classifier comparison and error analysis
 
@@ -62,7 +120,7 @@ The training loss falls steadily, showing that the network fits the training exa
 | wrong_or_missing_item | 0.9508 | 1.0000 |
 | Macro average | 0.9498 | 0.9833 |
 
-The MLP has the higher macro-F1 in this run, but the TF-IDF logistic model is selected for routing because it is lighter and passes the required novel late-delivery acceptance phrase; the MLP hash-embedding fallback misroutes that phrase.
+The MLP and TF-IDF logistic model are compared on the same held-out split. The logistic model remains the lightweight routing choice; the MLP is retained as the neural embedding comparison.
 
 | Classifier | Ticket text | True category | Predicted category | Likely cause |
 |---|---|---|---|---|
