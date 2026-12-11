@@ -6,7 +6,7 @@ This repository is public on GitHub and the project is maintained on the `main` 
 
 - Public repository: `Adan-jpj/swiggy-care-copilot-`, branch `main`.
 - The repository contains the integrated Part A–F implementation, data, models, reports, tests, and FastAPI app.
-- Seven original project commits were present before the latest strict-embedding and documentation improvements. Check the live GitHub history for the current total; the assignment minimum is 15 descriptive commits, with Part A–F represented in commit messages.
+- GitHub history currently shows 16 commits on `main`, exceeding the 15-commit minimum. The initial integrated commit names Parts A through F; later commits document validation, MiniLM provenance, RAG evaluation, and report corrections. Confirm the complete messages in GitHub before submission.
 - The shared embedding loader now uses only `all-MiniLM-L6-v2`. It raises an actionable error when the dependency or model cannot load; it no longer silently creates hash vectors.
 - Previous conversation verified a successful local MiniLM load with a 384-dimensional output and a 33-test passing run. Those local results must be rerun against the exact current `main` revision after pulling the latest commits.
 

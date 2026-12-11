@@ -1,4 +1,10 @@
 {
+  "embedding_backend": "all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "train_rows": 720,
+  "test_rows": 180,
+  "random_state": 42,
+  "epochs": 100,
   "loss": [
     {
       "epoch": 10,
@@ -92,6 +98,16 @@
       "support": 180.0
     }
   },
+  "macro_f1": 0.9833317896946684,
+  "accuracy": 0.9833333333333333,
+  "class_names": [
+    "app_or_account",
+    "food_quality",
+    "late_delivery",
+    "payment_failure",
+    "refund_status",
+    "wrong_or_missing_item"
+  ],
   "confusion_matrix": [
     [
       29,
@@ -141,6 +157,5 @@
       0,
       30
     ]
-  ],
-  "embedding_backend": "all-MiniLM-L6-v2 if available; deterministic hash fallback otherwise"
+  ]
 }

@@ -281,5 +281,7 @@
   },
   "cosine_max_abs_diff": 2.384185791015625e-07,
   "section_chunks": 12,
-  "fixed_chunks": 15
+  "fixed_chunks": 15,
+  "embedding_backend": "all-MiniLM-L6-v2",
+  "embedding_dimension": 384
 }
