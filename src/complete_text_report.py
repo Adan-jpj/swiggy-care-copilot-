@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report,confusion_matrix
 from src.data import read_tickets
 from src.text import preprocess,tfidf_manual,classify_ticket
-from src.embeddings import encode
+from src.embeddings import encode, get_embedding_backend
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  df=read_tickets(ROOT/'data/raw/tickets.csv'); xtr,xte,ytr,yte=train_test_split(df.ticket_text,df.category,test_size=.2,random_state=42,stratify=df.category)
